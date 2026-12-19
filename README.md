@@ -1,106 +1,150 @@
 
+
 # Adaptive Learning-Based Mutation Prioritization (ALMP)
 
-## Overview
+A machine learning research framework for intelligent mutant prioritization in LLM-assisted software testing.
 
-ALMP is a machine learning research prototype that investigates intelligent mutant prioritization for LLM-assisted software testing.
+## Abstract
 
-The framework uses a Random Forest classifier to estimate mutant kill potential and prioritize candidates for test generation. Its objective is to explore more effective allocation of computational resources in mutation testing workflows.
+Adaptive Learning-Based Mutation Prioritization (ALMP) investigates the application of supervised machine learning to resource-constrained mutation testing.
 
-## Key Features
+The framework uses a Random Forest classifier to estimate the probability of killing individual software mutants and prioritize candidates for test generation. A simulation-based experimental workflow evaluates whether predictive prioritization can improve mutation testing effectiveness compared with random selection under an equal computational budget.
 
-- Automated feature extraction
-- Random Forest classification
-- Probability-based mutant ranking
-- Simulated adaptive feedback loop
-- Simulated LLM token usage analysis
-- Top-K versus random selection benchmarking
-- Feature importance analysis
-- Performance visualization
+## Research Motivation
+
+Mutation testing evaluates software test effectiveness by introducing controlled modifications into source code. However, evaluating numerous mutants can increase computational costs, particularly when large language models are involved in automated test generation.
+
+ALMP explores whether machine learning can identify high-value mutants and support more efficient resource allocation.
+
+## Research Objectives
+
+- Develop a feature-based representation of software mutants.
+- Estimate mutant kill potential using supervised machine learning.
+- Prioritize mutants through probability-based ranking.
+- Compare predictive prioritization with random selection.
+- Evaluate simulated mutation scores and token consumption.
+- Investigate feature importance and model behavior.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Program Mutants] --> B[Feature Extraction]
-    B --> C[Random Forest Classifier]
-    C --> D[Mutant Prioritization]
-    D --> E[Simulated LLM Test Generation]
-    E --> F[Simulated Mutation Testing]
-    F --> G[Feedback and Performance Analysis]
+    A[Software Mutants] --> B[Feature Extraction]
+    B --> C[Feature Preprocessing]
+    C --> D[Random Forest Classifier]
+    D --> E[Probability-Based Ranking]
+    E --> F[Top-K Mutant Selection]
+    F --> G[Simulated LLM Test Generation]
+    G --> H[Simulated Mutation Testing]
+    H --> I[Feedback and Performance Analysis]
 ```
 
-## Feature Engineering
+## Methodology
 
-The prioritization model uses:
+### Feature Engineering
 
-- Mutation type
-- Cyclomatic complexity
-- Estimated execution cost
+The model uses three primary mutant attributes:
 
-Categorical features are encoded using one-hot encoding.
+| Feature | Description |
+|---|---|
+| Mutation Type | Category of source code modification |
+| Cyclomatic Complexity | Structural complexity of the associated code |
+| Estimated Execution Cost | Estimated resource requirement for processing the mutant |
+
+Categorical variables are transformed using one-hot encoding.
+
+### Predictive Modeling
+
+A Random Forest classifier estimates the probability of each mutant being killed. These probabilities are used to rank candidates and identify the Top-K mutants for subsequent evaluation.
+
+### Experimental Evaluation
+
+The framework compares two mutant selection strategies:
+
+1. **ALMP Top-K Selection:** Prioritizes mutants according to predicted kill probability.
+2. **Random Selection:** Selects mutants without predictive prioritization.
+
+Both strategies operate under an equal simulated token budget.
 
 ## Experimental Results
 
-The saved notebook contains a synthetic benchmark using a pool of 200 mutants.
+The saved notebook contains a synthetic benchmark consisting of 200 software mutants.
 
-| Metric | ALMP Top-K | Random Selection |
+| Evaluation Metric | ALMP Top-K | Random Selection |
 |---|---:|---:|
-| Mutants processed | 100 | 100 |
-| Simulated mutants killed | 33 | 23 |
-| Simulated mutation score | 33% | 23% |
-| Simulated tokens | 10,000 | 10,000 |
+| Mutants Processed | 100 | 100 |
+| Simulated Mutants Killed | 33 | 23 |
+| Simulated Mutation Score | 33% | 23% |
+| Simulated Token Consumption | 10,000 | 10,000 |
 
-ALMP achieved a 10-percentage-point higher simulated mutation score under the same selection budget.
+The ALMP strategy achieved a **10-percentage-point improvement** in simulated mutation score compared with random selection under identical budget constraints.
 
-These results are simulation-based. They do not establish real-world mutation testing performance or actual LLM cost savings.
+These findings provide preliminary simulation-based evidence supporting further investigation of predictive mutant prioritization. They do not establish actual LLM efficiency gains or real-world mutation testing performance.
 
-## Feature Importance Analysis
+## Model Interpretability
 
-![Feature Importance](results/feature_importance_analysis.png)
+Random Forest feature importance is used to examine how individual mutant characteristics contribute to the prioritization model.
 
-## Technologies
+![Feature Importance Analysis](results/feature_importance_analysis.png)
 
-- Python
-- NumPy
-- Pandas
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- Lizard
-- Mutmut
-- Tiktoken
-- Jupyter Notebook
+## Technical Implementation
 
-## Installation
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Machine Learning | Scikit-learn, Random Forest |
+| Data Processing | NumPy, Pandas |
+| Visualization | Matplotlib, Seaborn |
+| Software Analysis | Lizard, Mutmut |
+| Token Analysis | Tiktoken |
+| Experimental Environment | Jupyter Notebook |
+
+## Installation and Reproduction
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/kalina0817/Adaptive-Learning-Based-Mutation-Prioritization--ALMP.git
+
 cd Adaptive-Learning-Based-Mutation-Prioritization--ALMP
+
 pip install -r requirements.txt
 ```
 
-Open `ALMP_Framework.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
+Open the experimental notebook:
 
-Run the notebook cells to explore the feature extraction, model training, prioritization, and simulation experiments.
+```bash
+jupyter notebook ALMP_Framework.ipynb
+```
 
-## Limitations and Future Work
+Execute the notebook cells sequentially to reproduce feature extraction, model training, mutant ranking, and simulation-based evaluation.
 
-- Replace synthetic mutation outcomes with actual test execution results.
-- Integrate live LLM-based test generation.
-- Implement model retraining using mutation testing feedback.
-- Evaluate against larger, independent software repositories.
-- Measure actual computational costs and token consumption.
+## Research Limitations
+
+- Experimental mutation outcomes are synthetic.
+- LLM-based test generation and token consumption are simulated.
+- Results are limited to the experimental dataset.
+- Generalizability to production software repositories has not been established.
+
+## Future Research Directions
+
+- Integration with live LLM-based test generation.
+- Evaluation using actual mutation testing outcomes.
+- Implementation of adaptive model retraining.
+- Benchmarking across independent software repositories.
+- Measurement of actual execution costs and LLM token consumption.
+- Comparison with alternative machine learning prioritization algorithms.
 
 ## Author
 
 **Kalkidan Debassu**
 
-AI Engineer | Computer Science Graduate
+M.S. Computer Science | University of the District of Columbia  
+AI Engineering and Applied Machine Learning
 
-[GitHub Profile](https://github.com/kalina0817)
+[GitHub](https://github.com/kalina0817) |
+[LinkedIn](https://www.linkedin.com/in/kalkidandebassu/) |
+[Portfolio](https://kalina0817.github.io/Portfolio/)
 
 ## License
 
