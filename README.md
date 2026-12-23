@@ -1,111 +1,144 @@
+
 # Adaptive Learning-Based Mutation Prioritization (ALMP)
 
-**A Machine Learning Framework for Predictive Mutant Prioritization in LLM-Assisted Software Testing**
+### Machine Learning for Predictive Mutant Prioritization in Software Testing
 
-## Abstract
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Adaptive Learning-Based Mutation Prioritization (ALMP) is a research prototype investigating the application of supervised machine learning to resource-constrained mutation testing.
+## Overview
 
-The framework employs a Random Forest classifier to estimate mutant kill probabilities and establish a predictive ranking for test generation. A controlled simulation compares probability-based mutant selection against random selection under identical simulated token budgets.
+Adaptive Learning-Based Mutation Prioritization (ALMP) is an applied machine learning research prototype that investigates predictive mutant selection in resource-constrained software testing.
 
-The research examines the potential of machine learning to improve mutant selection effectiveness and inform resource allocation in LLM-assisted software testing workflows.
+The framework uses a Random Forest classifier to estimate mutant kill probabilities and establish a predictive ranking for candidate selection.
+
+A controlled simulation compares machine learning-based prioritization against random selection under equivalent resource constraints.
 
 ## Research Motivation
 
-Mutation testing assesses the effectiveness of software test suites by introducing controlled modifications into source code. Despite its effectiveness, processing large numbers of mutants can impose substantial computational demands.
+Mutation testing evaluates the effectiveness of software test suites by introducing controlled modifications into source code. However, evaluating large numbers of software mutants can introduce substantial computational overhead.
 
-In LLM-assisted software testing, these demands may include additional inference costs and token consumption. ALMP investigates whether predictive modeling can identify higher-value mutants before allocating resources to test generation.
+In large language model (LLM)-assisted software testing, these demands may also involve inference costs and token consumption.
+
+ALMP investigates whether predictive modeling can identify promising software mutants before computational resources are allocated to test generation.
 
 ## Research Objectives
 
-- Develop a feature-based representation of software mutants.
-- Estimate mutant kill probabilities using supervised learning.
+- Develop feature-based representations of software mutants.
+- Estimate mutant kill probabilities using supervised machine learning.
 - Establish a probability-based mutant prioritization strategy.
-- Compare predictive selection against a random baseline.
-- Evaluate simulated mutation testing effectiveness under equal budget constraints.
+- Compare predictive selection against random selection.
+- Evaluate simulated testing effectiveness under equivalent resource constraints.
 - Investigate model behavior through feature importance analysis.
-## System Architecture
 
 ## System Architecture
 
-![ALMP System Architecture](https://quickchart.io/graphviz?format=png&graph=digraph%7Bnode%5Bshape=box,style=%22rounded,filled%22,fillcolor=%22%23E8EEF7%22,color=%22%23173451%22,fontname=Arial%5D;A%5Blabel=%22Software%20Mutant%20Pool%22%5D;B%5Blabel=%22Feature%20Engineering%22%5D;C%5Blabel=%22Random%20Forest%20Classifier%22%5D;D%5Blabel=%22Probability-Based%20Ranking%22%5D;E%5Blabel=%22Top-K%20Selection%22%5D;F%5Blabel=%22Random%20Selection%20Baseline%22%5D;G%5Blabel=%22Simulated%20LLM%20Test%20Generation%22%5D;H%5Blabel=%22Simulated%20Mutation%20Testing%22%5D;I%5Blabel=%22Comparative%20Performance%20Evaluation%22%5D;A-%3EB-%3EC-%3ED-%3EE-%3EG-%3EH-%3EI;A-%3EF-%3EG;%7D)
+```text
+                 Software Mutant Dataset
+                           |
+              Feature Engineering & Preprocessing
+                           |
+           +---------------+---------------+
+           |                               |
+  Random Forest Classifier          Random Selection
+           |                               |
+  Kill Probability Estimation              |
+           |                               |
+  Top-K Mutant Selection            Baseline Selection
+           |                               |
+           +---------------+---------------+
+                           |
+              Simulation-Based Evaluation
+                           |
+                 Performance Comparison
+```
 
-*Figure 1. ALMP system architecture and comparative experimental evaluation workflow.*
-
+The workflow consists of feature preprocessing, predictive modeling, mutant ranking, baseline selection, and comparative experimental evaluation.
 
 ## Research Methodology
 
-### Feature Representation
+### 1. Feature Representation
 
-Each software mutant is represented using three primary attributes:
+Each software mutant is represented using three primary characteristics.
 
-| Feature | Type | Description |
+| Feature | Data Type | Description |
 |---|---|---|
 | Mutation Type | Categorical | Category of source code modification |
 | Cyclomatic Complexity | Numerical | Structural complexity of the associated code |
-| Estimated Execution Cost | Numerical | Estimated computational requirement for processing the mutant |
+| Estimated Execution Cost | Numerical | Estimated computational requirement |
 
-Categorical attributes are transformed using one-hot encoding before model training.
+Categorical variables are transformed using one-hot encoding before model training.
 
-### Predictive Model
+### 2. Predictive Modeling
 
-The framework employs a Random Forest classifier to estimate the probability that an individual software mutant will be killed.
+A Random Forest classifier estimates the probability of an individual software mutant being killed.
 
-The predicted probabilities serve as ranking scores for candidate selection. Mutants with higher estimated kill probabilities receive higher prioritization.
+The predicted probabilities serve as ranking scores for candidate selection.
 
-### Mutant Prioritization
+### 3. Mutant Prioritization
 
-The predictive ranking strategy selects the Top-K mutants from the available candidate pool.
+The framework evaluates two selection strategies:
 
-A random selection strategy serves as the experimental baseline, allowing the effectiveness of predictive prioritization to be evaluated under equivalent simulated resource constraints.
+- **ALMP:** Probability-based selection of the Top-K ranked mutants.
+- **Random Baseline:** Random selection of mutants under the same selection budget.
 
-### Experimental Design
+### 4. Experimental Evaluation
 
-The experimental workflow evaluates:
+Both strategies are evaluated using an equivalent synthetic candidate pool and simulated resource budget.
 
-- ALMP probability-based mutant selection.
-- Random mutant selection.
-- Simulated mutation testing outcomes.
-- Simulated LLM token consumption.
-- Comparative performance under an equal selection budget.
+The evaluation considers:
+
+- Number of simulated mutants killed.
+- Simulated mutation score.
+- Simulated token consumption.
+- Comparative selection effectiveness.
 
 ## Experimental Results
 
-The saved experimental notebook contains a synthetic benchmark comprising 200 software mutants. Each selection strategy processes 100 mutants under an identical simulated token budget.
+The experimental benchmark contains 200 synthetic software mutants. Each strategy selects 100 mutants under identical simulated resource constraints.
 
-| Evaluation Metric | ALMP Top-K | Random Baseline |
+| Evaluation Metric | ALMP | Random Baseline |
 |---|---:|---:|
 | Candidate Pool | 200 | 200 |
 | Selected Mutants | 100 | 100 |
-| Simulated Mutants Killed | 33 | 23 |
-| Simulated Mutation Score | 33% | 23% |
+| Simulated Mutants Killed | **33** | 23 |
+| Simulated Mutation Score | **33%** | 23% |
 | Simulated Token Consumption | 10,000 | 10,000 |
 
 ### Results Interpretation
 
-The ALMP prioritization strategy achieved a **10-percentage-point improvement** in simulated mutation score compared with random selection.
+The predictive prioritization strategy achieved a **10-percentage-point improvement** in simulated mutation score compared with random selection.
 
-The results suggest that predictive mutant ranking warrants further investigation as a resource allocation strategy for mutation testing.
+This improvement was observed under the same simulated token budget.
 
-However, the experimental findings are limited to synthetic data and simulated outcomes. They do not establish statistically significant improvements, actual LLM cost reductions, or production-level mutation testing effectiveness.
+The findings support further investigation of machine learning-based mutant prioritization as a resource allocation strategy in software testing.
+
+However, these preliminary results do not establish statistically significant improvements, actual LLM cost reductions, or production-level mutation testing effectiveness.
 
 ## Model Interpretability
 
-Random Forest feature importance analysis is used to investigate the contribution of individual mutant attributes to the predictive model.
+Random Forest feature importance analysis examines the contribution of individual mutant characteristics to the predictive model.
 
-![Random Forest Feature Importance Analysis](results/feature_importance_analysis.png)
+<p align="center">
+  <img src="results/feature_importance_analysis.png" alt="Random Forest feature importance analysis" width="750">
+</p>
 
-*Figure 2. Feature importance analysis for the mutant prioritization model.*
+<p align="center">
+  <em>Figure 1. Feature importance analysis for the ALMP predictive model.</em>
+</p>
 
-Feature importance provides insight into model behavior but does not establish causal relationships between mutant characteristics and actual mutation testing outcomes.
+Feature importance provides insight into model behavior but does not establish causal relationships between mutant characteristics and actual testing outcomes.
 
 ## Research Contributions
 
-- A feature-based representation of software mutants for predictive prioritization.
-- A Random Forest-based approach to estimating mutant kill potential.
-- A probability-driven mutant selection methodology.
-- A simulation-based comparative evaluation against random selection.
-- An exploratory analysis of mutant characteristics through model interpretability.
+- Feature-based representation of software mutants for predictive analysis.
+- Random Forest-based estimation of mutant kill probabilities.
+- Probability-driven candidate ranking and prioritization.
+- Comparative experimental evaluation against random selection.
+- Simulation-based assessment under fixed resource constraints.
+- Exploratory model interpretability through feature importance analysis.
 
 ## Technical Implementation
 
@@ -119,6 +152,7 @@ Feature importance provides insight into model behavior but does not establish c
 | Software Analysis Libraries | Lizard, Mutmut |
 | Token Analysis Library | Tiktoken |
 | Experimental Environment | Jupyter Notebook |
+| Version Control | Git, GitHub |
 
 ## Repository Structure
 
@@ -137,75 +171,73 @@ Adaptive-Learning-Based-Mutation-Prioritization--ALMP/
 
 ## Installation and Reproduction
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kalina0817/Adaptive-Learning-Based-Mutation-Prioritization--ALMP.git
-
 cd Adaptive-Learning-Based-Mutation-Prioritization--ALMP
 ```
 
-### Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Launch the Experimental Notebook
+### 3. Launch the Experimental Notebook
 
 ```bash
 jupyter notebook ALMP_Framework.ipynb
 ```
 
-Execute the notebook cells sequentially to explore feature preprocessing, model training, predictive ranking, and simulation-based evaluation.
+Execute the notebook cells sequentially to reproduce the feature preprocessing, model training, predictive ranking, and simulation-based evaluation workflow.
 
-## Threats to Validity and Research Limitations
+## Threats to Validity
 
-### Internal Validity
+| Validity Dimension | Research Limitation |
+|---|---|
+| Internal Validity | Experimental outcomes are generated through simulation rather than actual mutation test execution. |
+| External Validity | The framework has not been evaluated across independent production repositories. |
+| Construct Validity | Simulated mutation scores and token consumption serve as experimental proxies. |
+| Statistical Validity | Repeated trials, uncertainty estimates, and statistical significance testing remain necessary. |
 
-The experimental workflow relies on synthetic mutation outcomes rather than independently observed test execution results.
-
-### External Validity
-
-The framework has not been evaluated across independent production software repositories. Its generalizability remains unestablished.
-
-### Construct Validity
-
-Simulated mutation scores and token consumption serve as experimental proxies rather than measurements of actual mutation testing effectiveness or LLM inference costs.
-
-### Statistical Validity
-
-The reported benchmark represents a preliminary experimental comparison. Repeated trials, uncertainty estimates, and statistical significance testing are necessary before drawing broader conclusions.
+The current implementation is an exploratory research prototype rather than a production-ready mutation testing system.
 
 ## Future Research Directions
 
-- Integrate live LLM-based test generation.
+- Integrate live LLM-assisted test generation.
 - Evaluate the framework using actual mutation testing outcomes.
 - Implement adaptive model retraining using execution feedback.
-- Benchmark performance across independent software repositories.
-- Measure actual execution costs and LLM token consumption.
 - Compare Random Forest with alternative machine learning algorithms.
+- Benchmark performance across independent software repositories.
+- Measure actual execution costs and token consumption.
 - Conduct repeated experiments and statistical significance testing.
 
 ## Research Areas
 
-Machine Learning · Software Engineering · Mutation Testing · Automated Software Testing · Large Language Models · Predictive Modeling · Model Interpretability
+- Artificial Intelligence
+- Applied Machine Learning
+- Software Engineering
+- Intelligent Software Testing
+- Mutation Testing
+- Predictive Modeling
+- Model Interpretability
+- Resource-Aware Software Testing
+
+## Project Notebook
+
+[Explore the complete research implementation](ALMP_Framework.ipynb)
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
 
 ## Author
 
 **Kalkidan Debassu**
 
-Master of Science in Computer Science  
-University of the District of Columbia  
-Washington, DC, United States
+M.S. in Computer Science  
+University of the District of Columbia
 
-AI Engineering | Applied Machine Learning | Software Engineering
-
-[GitHub](https://github.com/kalina0817) |
-[LinkedIn](https://www.linkedin.com/in/kalkidandebassu/) |
-[Portfolio](https://kalina0817.github.io/Portfolio/)
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+[GitHub](https://github.com/kalina0817) | [LinkedIn](https://www.linkedin.com/in/kalkidandebassu/)
 
